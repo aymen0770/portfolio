@@ -1,0 +1,18 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{background:#000002;color:#FEFEFE;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.blob{position:fixed;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.28;pointer-events:none;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(18vw,14vh) scale(1.2)}}
+.glass{position:relative;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 20px 50px rgba(0,0,0,.3);
+ -webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+/* cursor-tracking specular light */
+.glass::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+ background:radial-gradient(320px circle at var(--x) var(--y),rgba(250,9,128,.22),transparent 60%)}
+.glass:hover::after{opacity:1}
+.shimmer{background:linear-gradient(100deg,#ffffff0a 30%,#FA098040 50%,#ffffff0a 70%) 0 0/200% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+a:focus-visible,button:focus-visible{outline:2px solid #FA0980;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.blob,.shimmer{animation:none}html{scroll-behavior:auto}}
+::selection{background:#FA0980;color:#000002}
+.spotlight{position:absolute;left:50%;top:-20vmax;width:70vmax;height:70vmax;translate:-50% 0;background:radial-gradient(circle,#FA0980aa 0,#FA098033 35%,transparent 68%)}
